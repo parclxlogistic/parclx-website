@@ -1,14 +1,591 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0F14">
 <title>باركلكس | توصيل الطرود والخدمات اللوجستية في السعودية</title>
-<meta name="description" content="توصيل طرود لأي مكان في المملكة: داخل الرياض خلال 24 ساعة وخارجها من 2 إلى 5 أيام عمل، مع تتبع لحظي وتحصيل نقدي عند الاستلام." />
-<meta name="theme-color" content="#3B4453" />
-<link rel="icon" href="./pin.png" />
-  <script type="module" crossorigin src="./app.js"></script>
-  <link rel="stylesheet" crossorigin href="./index.css">
+<meta name="description" content="توصيل طرود لأي مكان في المملكة: داخل الرياض خلال 24 ساعة وخارجها من 2 إلى 5 أيام عمل، مع تتبع لحظي وتحصيل نقدي عند الاستلام.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231DBE6B'/%3E%3Cpath d='M16 7a5.6 5.6 0 00-5.6 5.6C10.4 17 16 25 16 25s5.6-8 5.6-12.4A5.6 5.6 0 0016 7zm0 8a2.4 2.4 0 110-4.8 2.4 2.4 0 010 4.8z' fill='%23051F12'/%3E%3C/svg%3E">
+<script>(function(){try{var k="parclx-theme",v=localStorage.getItem(k);var m=(v==="light"||v==="dark")?v:"auto";var t=m;if(m==="auto"){var h=new Date().getHours();t=(h>=6&&h<18)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-mode",m);}catch(e){document.documentElement.setAttribute("data-theme","dark");document.documentElement.setAttribute("data-mode","auto");}})();</script>
+<link rel="stylesheet" href="assets/css/base.css">
 </head>
-<body><div id="root"></div></body>
+<body class="loading" data-lang="ar">
+
+<!-- ============ icon sprite (Parclx icon set, same geometry as the live site) ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4M12 7v2M12 15.5v2"/></symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 002 2v8M7 3v6M4 3v6a3 3 0 003 3M17 3c-2 1.5-3 4-3 7 0 2 1 3 3 3v8"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8zM6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3.5 2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 013-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9M10 20v-6h4v6"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM8 17h7a3 3 0 000-6H9a3 3 0 010-6h7"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 016.5 5H18v3M4 7.5V17a2 2 0 002 2h13a1 1 0 001-1v-9a1 1 0 00-1-1H6.5A2.5 2.5 0 014 7.5zM16 13.5h.01"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5v5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7L11 6M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7L13 18"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9h-9zM12 3v9h9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M14.2 10.2 23 0h-2.1l-7.6 8.8L7.3 0H.3l9.2 13.3L.3 24h2.1l8-9.3L16.7 24h7zM11.4 13.5l-.9-1.3L3.1 1.6h3.2l6 8.5.9 1.3 7.7 11.1h-3.2z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.6 14.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2 0 1.3.9 2.6 1.1 2.8.1.2 1.9 3 4.6 4 2.7 1.1 2.7.7 3.2.7.5-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .9.9-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 4.1 4.1M19.9 19.9l-1.5-1.5M18.4 5.6l1.5-1.5M4.1 19.9l1.5-1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3-1.9 0-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.7C24 .8 23.2 0 22.2 0z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.1 23.7v-8H6.6v-3.7h2.5V10c0-4.1 1.9-6 5.9-6 .4 0 1 0 1.5.1.4 0 .8.1 1.1.2v3.3a9 9 0 00-1.4-.1c-.7 0-1.3.1-1.7.4-.4.2-.6.7-.6 1.4v2.2h3.6l-.6 3.7h-3v8z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 5.8A5.4 5.4 0 0115.4 2h-3.2v13.2a2.9 2.9 0 11-2.1-2.8V9.1a6.1 6.1 0 105.3 6V8.9a8.4 8.4 0 004.6 1.4V7.1a5.2 5.2 0 01-3.4-1.3z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ preloader ============ -->
+<div class="loader" id="loader">
+  <div class="loader-in">
+    <img class="logo-w" src="assets/img/logo-white.png" alt="Parclx"><img class="logo-d" src="assets/img/logo-dark.png" alt="" aria-hidden="true">
+    <div class="loader-bar"><i></i></div>
+    <small>Parclx</small>
+  </div>
+</div>
+
+
+<script>
+/* fail-open boot: dismisses the preloader on its own, no dependency on the app bundle */
+(function(){
+  var d=document;
+  d.documentElement.className += ' js';
+  function done(){
+    var l=d.getElementById('loader');
+    if(l){l.style.opacity='0';l.style.visibility='hidden';l.style.pointerEvents='none';
+      setTimeout(function(){ if(l&&l.parentNode) l.parentNode.removeChild(l); },500);}
+    if(d.body) d.body.classList.remove('loading');
+  }
+  function openAll(){
+    done();
+    var r=d.querySelectorAll('.rv'); for(var i=0;i<r.length;i++) r[i].classList.add('in');
+  }
+  window.addEventListener('error', openAll, true);
+  window.addEventListener('unhandledrejection', openAll);
+  setTimeout(done, 900);
+  window.addEventListener('load', function(){ setTimeout(done, 100); });
+})();
+</script>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="باركلكس"><img class="logo-w" src="assets/img/logo-white.png" alt="Parclx باركلكس"><img class="logo-d" src="assets/img/logo-dark.png" alt="" aria-hidden="true"></a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="index.html" aria-current="page" data-i18n>الرئيسية</a>
+      <a href="services.html" data-i18n>خدماتنا</a>
+      <a href="coverage.html" data-i18n>التغطية</a>
+      <a href="pricing.html" data-i18n>الأسعار</a>
+      <a href="tracking.html" data-i18n>تتبع الشحنة</a>
+      <a href="about.html" data-i18n>من نحن</a>
+      <a href="captain.html" data-i18n>اشتغل كابتن</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" type="button" data-mode="auto" aria-label="تلقائي حسب وقت اليوم. اضغط للوضع الفاتح" title="تلقائي حسب وقت اليوم. اضغط للوضع الفاتح"><svg class="ic-sun"><use href="#i-sun"/></svg><svg class="ic-moon"><use href="#i-moon"/></svg><svg class="ic-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+      <button class="lang" id="langBtn" aria-label="Change language"><svg><use href="#i-globe"/></svg><span id="langLabel">EN</span></button>
+      <a href="quote.html" class="btn btn--primary nav-cta nav-cta--main"><span data-i18n>طلب تسعير أو خدمة</span></a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <button class="mmenu-close" id="mmenuClose" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button>
+  <a href="index.html" aria-current="page"><span data-i18n>الرئيسية</span></a>
+  <a href="services.html"><span data-i18n>خدماتنا</span></a>
+  <a href="coverage.html"><span data-i18n>التغطية</span></a>
+  <a href="pricing.html"><span data-i18n>الأسعار</span></a>
+  <a href="tracking.html"><span data-i18n>تتبع الشحنة</span></a>
+  <a href="about.html"><span data-i18n>من نحن</span></a>
+  <a href="captain.html"><span data-i18n>اشتغل كابتن</span></a>
+  <a href="quote.html" class="btn btn--primary"><span data-i18n>طلب تسعير أو خدمة</span></a>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="blob blob-1" data-parallax="1"></div>
+  <div class="blob blob-2" data-parallax="1.4"></div>
+  <div class="blob blob-3" data-parallax=".8"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge rv"><svg><use href="#i-pin"/></svg><span data-i18n>نوصّل لأي مكان داخل المملكة</span></span>
+      <h1 class="rv" style="--d:.06s"><span data-i18n>شحنتك في أمان،</span><br><em class="grad" data-i18n>ووصولها في وقتها</em></h1>
+      <p class="hero-lead rv" style="--d:.12s" data-i18n>توصيل طرود، نقل وخدمات لوجستية لأي مدينة أو قرية في المملكة، مع تتبع لحظي وتحصيل نقدي عند الاستلام.</p>
+      <div class="hero-cta rv" style="--d:.18s">
+        <a href="#pricing" class="btn btn--primary btn--lg magnetic"><svg><use href="#i-bolt"/></svg><span data-i18n>اعرف سعر شحنتك</span></a>
+        <a href="#captains" class="btn btn--outline btn--lg magnetic"><svg><use href="#i-user"/></svg><span data-i18n>اشتغل كابتن</span></a>
+      </div>
+      <div class="hero-stats rv" style="--d:.24s">
+        <div class="hstat"><b><span class="num" data-count="24">24</span></b><span data-i18n>ساعة داخل الرياض</span></div>
+        <div class="hstat"><b><span class="num">2-5</span></b><span data-i18n>أيام لباقي المدن</span></div>
+        <div class="hstat"><b><span class="num" data-count="15" data-suffix="%">15%</span></b><span data-i18n>ضريبة تظهر في السعر</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual rv rv--s" style="--d:.1s">
+      <div class="track-card glass" id="trackCard">
+        <div class="track-head">
+          <span class="tile tile--sm tile--fill"><svg><use href="#i-route"/></svg></span>
+          <div>
+            <h3 data-i18n>تتبّع شحنتك</h3>
+            <small data-i18n>اكتب رقم الشحنة أو رقم جوال المستلم</small>
+          </div>
+        </div>
+        <form class="track-form" id="trackForm" novalidate>
+          <input id="trackInput" type="text" dir="ltr" placeholder="PX-2026-48215" aria-label="رقم الشحنة" autocomplete="off">
+          <button type="submit" class="btn btn--primary" data-i18n>تتبع الآن</button>
+        </form>
+        <p class="track-err" id="trackErr" role="alert"></p>
+        <div class="pills">
+          <span data-i18n>تتبع لحظي</span>
+          <span data-i18n>إشعار واتساب</span>
+          <span data-i18n>إثبات تسليم</span>
+        </div>
+        <div class="track-res" id="trackRes" aria-live="polite">
+          <div class="track-res-in">
+            <h4><span data-i18n>شحنة</span> <b id="trkNo" dir="ltr"></b> <span id="trkState"></span></h4>
+            <ul class="tl" id="trkList"></ul>
+            <small class="track-note" data-i18n>نتيجة تجريبية للعرض فقط</small>
+          </div>
+        </div>
+      </div>
+      <div class="chip chip--a"><i></i><span data-i18n>شحنتك في الطريق إليك</span></div>
+      <div class="chip chip--b"><svg style="width:14px;height:14px;color:#8CF3BC"><use href="#i-chat"/></svg><span data-i18n>إشعار واتساب</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-copy rv">
+      <span class="badge"><svg><use href="#i-info"/></svg><span data-i18n>من نحن</span></span>
+      <h2 data-i18n-html data-en="A Saudi company specialised in <em class='grad'>delivery</em>">شركة سعودية متخصصة في <em class="grad">التوصيل</em></h2>
+      <p data-i18n>باركلكس شركة سعودية متخصصة في التوصيل والخدمات اللوجستية، نصل بشحنتك من الباب إلى الباب بثقة.</p>
+    </div>
+    <div class="about-hero rv">
+      <img src="assets/img/about-facility.jpg" width="1672" height="941" alt="" aria-hidden="true" loading="lazy">
+      <div class="about-tiles">
+        <div class="about-tile"><svg><use href="#i-clock"/></svg><b data-i18n>داخل الرياض</b><span data-i18n>خلال 24 ساعة</span></div>
+        <div class="about-tile"><svg><use href="#i-pin"/></svg><b data-i18n>كل المملكة</b><span data-i18n>من 2 إلى 5 أيام عمل</span></div>
+        <div class="about-tile"><svg><use href="#i-eye"/></svg><b data-i18n>تتبع لحظي</b><span data-i18n>إشعار واتساب</span></div>
+        <div class="about-tile"><svg><use href="#i-wallet"/></svg><b data-i18n>تحصيل عند الاستلام</b><span data-i18n>تحويل أسبوعي</span></div>
+      </div>
+    </div>
+    <div class="about-rows rv">
+      <div class="about-row"><span class="n">01</span><div><h4 data-i18n>رؤيتنا</h4><p data-i18n>أن نكون الاسم الأول الذي يخطر ببال كل من يريد أن تصل شحنته بسرعة وأمان في أي مدينة بالمملكة.</p></div></div>
+      <div class="about-row"><span class="n">02</span><div><h4 data-i18n>رسالتنا</h4><p data-i18n>نخدم المتاجر والأفراد بموظفين موثوقين، سلوكهم معروف، ومدرَّبين على أكمل وجه، مع تقنية تتبع واضحة، لتصل كل شحنة في وقتها وبحالتها.</p></div></div>
+      <div class="about-row"><span class="n">03</span><div><h4 data-i18n>هدفنا</h4><p data-i18n>تغطية كل مدن المملكة بخدمة عادلة السعر، وتجربة تبدأ من لحظة الاستلام وتنتهي عند باب العميل بلا قلق.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sec-dark" id="services">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="badge"><svg><use href="#i-spark"/></svg><span data-i18n>خدماتنا</span></span>
+      <h2 data-i18n-html data-en="Delivery solutions <em class='grad'>built</em> for online stores and individuals">حلول توصيل <em class="grad">مصممة</em> للمتاجر الإلكترونية والأفراد</h2>
+      <p data-i18n>اختر الخدمة التي تناسب شحنتك</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="svc-grid" id="svcGrid">
+      <div class="svc rv" role="button" tabindex="0" style="--d:.04s" data-svc="0" aria-expanded="false">
+        <span class="svc-top"><span class="tile"><svg><use href="#i-bolt"/></svg></span></span>
+        <h3 data-i18n>توصيل في نفس اليوم</h3>
+        <p data-i18n>استلام الطرد من متجرك وتسليمه لعميلك خلال ساعات داخل المدينة، مع تتبع لحظي لكل شحنة.</p>
+        <span class="svc-more"><span class="svc-more-in"><span class="svc-links">
+          <a href="#pricing" class="svc-link"><span data-i18n>اعرف أكثر</span><svg><use href="#i-arrow"/></svg></a>
+          <a href="#pricing" class="svc-link svc-link--muted"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></a>
+        </span></span></span>
+      </div>
+
+      <div class="svc rv" role="button" tabindex="0" style="--d:.08s" data-svc="1" aria-expanded="false">
+        <span class="svc-top"><span class="tile"><svg><use href="#i-stack"/></svg></span></span>
+        <h3 data-i18n>تجميع الشحنات</h3>
+        <p data-i18n>نجمع طلبات متجرك من أكثر من موقع في رحلة واحدة، فتوفر في التكلفة وتسرّع التسليم.</p>
+        <span class="svc-more"><span class="svc-more-in"><span class="svc-links">
+          <a href="#pricing" class="svc-link"><span data-i18n>اعرف أكثر</span><svg><use href="#i-arrow"/></svg></a>
+          <a href="#pricing" class="svc-link svc-link--muted"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></a>
+        </span></span></span>
+      </div>
+
+      <div class="svc rv" role="button" tabindex="0" style="--d:.12s" data-svc="2" aria-expanded="false">
+        <span class="svc-top"><span class="tile"><svg><use href="#i-coin"/></svg></span></span>
+        <h3 data-i18n>التحصيل عند الاستلام</h3>
+        <p data-i18n>الكابتن يحصّل قيمة الطلب نقدًا من العميل، ونحوّل لك المبلغ بشكل أسبوعي وبشفافية كاملة.</p>
+        <span class="svc-more"><span class="svc-more-in"><span class="svc-links">
+          <a href="#pricing" class="svc-link"><span data-i18n>اعرف أكثر</span><svg><use href="#i-arrow"/></svg></a>
+          <a href="#pricing" class="svc-link svc-link--muted"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></a>
+        </span></span></span>
+      </div>
+
+      <div class="svc rv" role="button" tabindex="0" style="--d:.16s" data-svc="3" aria-expanded="false">
+        <span class="svc-top"><span class="tile"><svg><use href="#i-fork"/></svg></span></span>
+        <h3 data-i18n>توصيل الطعام</h3>
+        <p data-i18n>نزوّد تطبيقات التوصيل بمناديب مرخصين يستلمون الطلب من المطعم أو البقالة أو المحل ويسلّمونه للعميل في موقعه.</p>
+        <span class="svc-more"><span class="svc-more-in"><span class="svc-links">
+          <a href="#pricing" class="svc-link"><span data-i18n>اعرف أكثر</span><svg><use href="#i-arrow"/></svg></a>
+          <a href="#pricing" class="svc-link svc-link--muted"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></a>
+        </span></span></span>
+      </div>
+
+      <div class="svc rv" role="button" tabindex="0" style="--d:.2s" data-svc="4" aria-expanded="false">
+        <span class="svc-top"><span class="tile"><svg><use href="#i-truck"/></svg></span></span>
+        <h3 data-i18n>نقل وخدمات لوجستية</h3>
+        <p data-i18n>نقل الشحنات الأكبر والتوصيل بين المدن بخدمة لوجستية متكاملة لأي مكان في المملكة.</p>
+        <span class="svc-more"><span class="svc-more-in"><span class="svc-links">
+          <a href="#pricing" class="svc-link"><span data-i18n>اعرف أكثر</span><svg><use href="#i-arrow"/></svg></a>
+          <a href="#pricing" class="svc-link svc-link--muted"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></a>
+        </span></span></span>
+      </div>
+
+      <a href="#pricing" class="svc svc--cta rv open" style="--d:.24s">
+        <span class="svc-top"><span class="tile"><svg><use href="#i-wallet"/></svg></span></span>
+        <h3 data-i18n>مو متأكد أي خدمة تناسبك؟</h3>
+        <p data-i18n>احسب سعر شحنتك بالوزن والوجهة، وشوف المدة قبل ما تطلب.</p>
+        <span class="svc-more"><span class="svc-more-in"><span class="svc-links">
+          <span class="svc-link"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></span>
+        </span></span></span>
+      </a>
+    </div>
+    <p class="svc-hint rv" data-i18n>اضغط أي خدمة تشوف تفاصيلها</p>
+
+    <!-- second set: operational capabilities -->
+    <div class="cap-block">
+      <div class="cap-head rv">
+        <h3 data-i18n-html data-en="Integrated <em class='grad'>logistics</em> solutions">حلول لوجستية <em class="grad">شاملة ومتكاملة</em></h3>
+        <p data-i18n>نقدم مجموعة متكاملة من الخدمات المصممة خصيصاً لتلبية احتياجات المطاعم والمتاجر</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap rv" style="--d:.04s"><span class="tile"><svg><use href="#i-truck"/></svg></span><div><h4 data-i18n>إدارة الأساطيل</h4><p data-i18n>إدارة كاملة واحترافية لأسطول التوصيل الخاص بك من التوظيف والتدريب إلى المتابعة اليومية وإعداد التقارير المفصلة.</p></div></div>
+        <div class="cap rv" style="--d:.08s"><span class="tile"><svg><use href="#i-clock"/></svg></span><div><h4 data-i18n>تشغيل 24/7</h4><p data-i18n>تشغيل سلس ومستمر لعمليات التوصيل على مدار الساعة طوال أيام الأسبوع مع فريق جاهز دائماً لخدمتك.</p></div></div>
+        <div class="cap rv" style="--d:.12s"><span class="tile"><svg><use href="#i-cap"/></svg></span><div><h4 data-i18n>تدريب المندوبين</h4><p data-i18n>برامج تدريبية متخصصة ومكثفة لجميع المندوبين مع التركيز على جودة الخدمة والتعامل المثالي مع العملاء.</p></div></div>
+        <div class="cap rv" style="--d:.16s"><span class="tile"><svg><use href="#i-link"/></svg></span><div><h4 data-i18n>تكامل المنصات</h4><p data-i18n>ربط مباشر مع جميع منصات التوصيل الرئيسية مثل جاهز وهنقرستيشن وكيتا ومرسول لضمان تكامل سلس.</p></div></div>
+        <div class="cap rv" style="--d:.2s"><span class="tile"><svg><use href="#i-pie"/></svg></span><div><h4 data-i18n>تقارير وتحليلات</h4><p data-i18n>تقارير مفصلة ودورية عن أداء عمليات التوصيل مع تحليلات دقيقة تساعدك على اتخاذ القرارات الصحيحة.</p></div></div>
+        <div class="cap rv" style="--d:.24s"><span class="tile"><svg><use href="#i-shield"/></svg></span><div><h4 data-i18n>ضمان الجودة</h4><p data-i18n>معايير صارمة لضمان جودة التوصيل والحفاظ على سمعة علامتك التجارية مع متابعة مستمرة لرضا العملاء.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="badge"><svg><use href="#i-route"/></svg><span data-i18n>كيف نشتغل</span></span>
+      <h2 data-i18n-html data-en="From the order to the customer's <em class='grad'>door</em>">من الطلب إلى <em class="grad">باب العميل</em></h2>
+      <p data-i18n>أربع خطوات واضحة، وتتابعها كلها</p>
+      <div class="rule"></div>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:.04s"><span class="tile"><svg><use href="#i-store"/></svg></span><h4 data-i18n>اربط متجرك</h4><p data-i18n>اربط متجرك على سلة أو زد بتطبيق الشحن الخاص بنا.</p><span class="step-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
+      <div class="step rv" style="--d:.1s"><span class="tile"><svg><use href="#i-truck"/></svg></span><h4 data-i18n>نستلم من مستودعك</h4><p data-i18n>يستلم المندوب طلبات عملائك من مستودعك.</p><span class="step-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
+      <div class="step rv" style="--d:.16s"><span class="tile"><svg><use href="#i-eye"/></svg></span><h4 data-i18n>تتبع لحظي</h4><p data-i18n>تتابع الشحنة ويصل المستلم إشعار واتساب.</p><span class="step-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
+      <div class="step rv" style="--d:.22s"><span class="tile"><svg><use href="#i-check"/></svg></span><h4 data-i18n>تسليم وإثبات</h4><p data-i18n>نسلّم الطلب لعميلك وتُسجّل التسليم، ويصلك المبلغ المحصّل أسبوعيًا.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sec-dark" id="coverage">
+  <div class="container cov-grid">
+    <div class="map-panel rv rv--l">
+      <div class="map" id="mapBox"></div>
+      <div class="map-tip"><svg><use href="#i-pin"/></svg><span data-i18n>اضغط على أي مدينة في الخريطة</span></div>
+    </div>
+    <div class="cov-copy rv rv--r">
+      <span class="badge"><svg><use href="#i-pin"/></svg><span data-i18n>التغطية</span></span>
+      <h2 data-i18n-html data-en="We deliver across the <em class='grad'>whole Kingdom</em>">نوصّل في <em class="grad">كل أنحاء المملكة</em></h2>
+      <p data-i18n>من الشمال للجنوب ومن الشرق للغرب. اضغط على أي مدينة في الخريطة لتعرف مدة التوصيل.</p>
+      <p class="small" data-i18n>اضغط على أي مدينة في الخريطة. وكل مدن ومحافظات المملكة داخل التغطية.</p>
+      <div class="cov-res" id="covRes">
+        <b><svg><use href="#i-pin"/></svg><span id="covCity">داخل الرياض</span></b>
+        <span class="dur" id="covDur">خلال 24 ساعة</span>
+        <a href="#pricing" class="go" id="covGo"><span data-i18n>احسب السعر</span><svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="cov-note"><svg><use href="#i-info"/></svg><span data-i18n>الوقت يبدأ من لحظة استلام الشحنة</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="badge"><svg><use href="#i-scale"/></svg><span data-i18n>حاسبة السعر</span></span>
+      <h2 data-i18n-html data-en="Know your shipment price <em class='grad'>before you order</em>">اعرف سعر شحنتك <em class="grad">قبل ما تطلب</em></h2>
+      <p data-i18n>اختر الوجهة والوزن واعرف السعر فورًا مع ضريبة القيمة المضافة، بدون رسوم مخفية. داخل الرياض خلال 24 ساعة، وباقي مدن المملكة خلال 2 إلى 5 أيام عمل.</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="calc-wrap">
+      <form class="calc glass rv" id="calcForm" novalidate>
+        <div class="calc-seg" role="group" aria-label="نوع الشحنة">
+          <button type="button" id="segDoc" data-type="doc"><span data-i18n>مستندات (حتى 2 كجم)</span></button>
+          <button type="button" id="segBox" data-type="box" class="on"><span data-i18n>طرد</span></button>
+        </div>
+        <div class="calc-row">
+          <label class="fld"><span data-i18n>من</span><select id="fromCity"></select></label>
+          <label class="fld"><span data-i18n>إلى</span><select id="toCity"></select></label>
+        </div>
+        <div class="calc-row">
+          <label class="fld"><span data-i18n>الوزن الفعلي (كجم)</span><input id="weight" type="text" inputmode="decimal" dir="ltr" value="3"></label>
+          <div class="fld"><span data-i18n>التبريد</span>
+            <div class="calc-seg" style="margin:0" role="group" aria-label="التبريد">
+              <button type="button" id="segNormal" class="on"><span data-i18n>عادي</span></button>
+              <button type="button" id="segCold"><span data-i18n>مبرّد</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="fld" style="margin-bottom:14px">
+          <span data-i18n>الأبعاد بالسنتيمتر (اختياري للوزن الحجمي)</span>
+          <div class="calc-row calc-row--tight">
+            <input id="dimL" type="text" inputmode="decimal" dir="ltr" placeholder="الطول" aria-label="الطول">
+            <input id="dimW" type="text" inputmode="decimal" dir="ltr" placeholder="العرض" aria-label="العرض">
+            <input id="dimH" type="text" inputmode="decimal" dir="ltr" placeholder="الارتفاع" aria-label="الارتفاع">
+          </div>
+        </div>
+        <p class="calc-err" id="calcErr" role="alert"></p>
+        <div class="calc-out" id="calcOut" aria-live="polite"></div>
+      </form>
+
+      <aside class="calc-side rv rv--r" style="--d:.1s">
+        <div class="calc-note"><svg><use href="#i-info"/></svg><span data-i18n>الأسعار تُحدَّد في عرض رسمي بعد مراجعة تفاصيل شحنتك.</span></div>
+        <div class="calc-rates" id="rateTable"></div>
+        <a href="#coverage" class="calc-link"><span data-i18n>شوف التغطية</span><svg><use href="#i-arrow"/></svg></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section sec-dark" id="why">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="badge"><svg><use href="#i-star"/></svg><span data-i18n>ليه باركلكس؟</span></span>
+      <h2 data-i18n-html data-en="Four reasons to feel <em class='grad'>at ease with us</em>">أربعة أسباب <em class="grad">تخلّيك مطمئن معنا</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="why4">
+      <article class="reason rv" style="--d:.04s">
+        <span class="tile"><svg><use href="#i-wallet"/></svg></span>
+        <h3 data-i18n>أموالك في موعدها، دورة تحصيل واضحة وتعرف كل ريال</h3>
+        <p data-i18n>تسوية التحصيل النقدي بتاريخ ثابت، ولوحة تعرض كل شحنة وصافي مستحقاتك أولًا بأول.</p>
+      </article>
+      <article class="reason rv" style="--d:.1s">
+        <span class="tile"><svg><use href="#i-shield"/></svg></span>
+        <h3 data-i18n>تأخرنا؟ تعويضك تبشر به</h3>
+        <p data-i18n>إذا تجاوزت شحنتك الموعد المعلن، يُضاف التعويض إلى حسابك.</p>
+      </article>
+      <article class="reason rv" style="--d:.16s">
+        <span class="tile"><svg><use href="#i-pie"/></svg></span>
+        <h3 data-i18n>أرقامنا منشورة</h3>
+        <p data-i18n>نسبة التسليم في الموعد لكل مدينة، تتحدث تلقائيًا من نظامنا.</p>
+      </article>
+      <article class="reason rv" style="--d:.22s">
+        <span class="tile"><svg><use href="#i-user"/></svg></span>
+        <h3 data-i18n>مندوبونا موظفون على كفالتنا</h3>
+        <p data-i18n>كل مندوب مدرَّب وعلى كفالة الشركة، لا عمل حر، نعرف من يحمل شحنتك ونتحمل مسؤوليتها.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section cap-sec" id="captains">
+  <div class="container">
+    <div class="cap-head rv">
+      <span class="badge"><svg><use href="#i-user"/></svg><span data-i18n>للكباتن</span></span>
+      <h2 data-i18n>وظيفة مستقرة بعقد عمل وراتب شهري ثابت وليست مجرد مشاوير مدفوعة.</h2>
+      <p data-i18n>انضم لباركلكس كابتن موظف باركلكس: راتب، سيارة، تأمين، وعمولة فوقهم.</p>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap-photo rv">
+        <img src="assets/img/captains-lineup.jpg" width="936" height="717" alt="كباتن باركلكس مع سيارات الشركة" loading="lazy">
+      </div>
+
+      <div class="cap-pkg rv" style="--d:.06s">
+        <span class="pkg-label"><svg><use href="#i-stack"/></svg><span data-i18n>باقة المزايا</span></span>
+
+        <div class="tier tier--base">
+          <div class="tier-h"><span data-i18n>الأساسي</span></div>
+          <div class="tier-cards">
+            <div class="pcard">
+              <span class="pcard-ic"><svg><use href="#i-wallet"/></svg></span>
+              <b data-i18n>راتب شهري ثابت</b>
+            </div>
+            <div class="pcard">
+              <span class="pcard-ic"><svg><use href="#i-truck"/></svg></span>
+              <b data-i18n>سيارة وبنزين على الشركة</b>
+            </div>
+            <div class="pcard">
+              <span class="pcard-ic"><svg><use href="#i-shield"/></svg></span>
+              <b data-i18n>تأمين طبي</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier tier--extra">
+          <div class="tier-h"><span data-i18n>الإضافي</span></div>
+          <div class="tier-icons">
+            <span class="pmini"><svg><use href="#i-link"/></svg><span data-i18n>بدل إنترنت</span></span>
+            <span class="pmini"><svg><use href="#i-pin"/></svg><span data-i18n>بدل سكن</span></span>
+          </div>
+        </div>
+
+        <div class="tier tier--income">
+          <div class="income-card">
+            <span class="income-ic"><svg><use href="#i-star"/></svg></span>
+            <div class="income-txt">
+              <b data-i18n>الدخل الإضافي</b>
+              <span data-i18n>عمولة عند تحقيق الهدف الشهري</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-cta">
+          <a class="btn btn--primary btn--lg magnetic" href="captain.html"><svg><use href="#i-user"/></svg><span data-i18n>سجّل الآن</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-steps rv">
+      <span class="pkg-label"><svg><use href="#i-route"/></svg><span data-i18n>كيف تبدأ</span></span>
+      <ol class="steps-row">
+        <li class="sstep"><b data-i18n>سجّل بياناتك</b></li>
+        <li class="sstep"><b data-i18n>مقابلة ومراجعة المستندات</b></li>
+        <li class="sstep"><b data-i18n>تدريب قبل الانطلاق</b></li>
+        <li class="sstep"><b data-i18n>تستلم سيارتك وتبدأ</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="partners" aria-label="شركاء النجاح">
+  <div class="container">
+    <div class="partners-head rv">
+      <strong data-i18n>شركاء النجاح</strong>
+      <span data-i18n>نعمل مع منصات ومتاجر رائدة في التوصيل والخدمات اللوجستية</span>
+    </div>
+    <div class="plogos rv">
+      <span class="plogo plogo--wm"><img src="assets/img/partners/aramex.svg" alt="Aramex" width="120" height="26" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/salla.png" alt="سلة" width="44" height="44" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/keeta.png" alt="كيتا" width="44" height="44" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/chefz.png" alt="The Chefz" width="44" height="44" loading="lazy"></span>
+      <span class="plogo plogo--wm"><img src="assets/img/partners/hungerstation.svg" alt="HungerStation" width="104" height="26" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/zid.png" alt="زد" width="44" height="44" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/jahez.png" alt="جاهز" width="44" height="44" loading="lazy"></span>
+      <span class="plogo plogo--wm"><img src="assets/img/partners/smsa.svg" alt="SMSA Express" width="104" height="26" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/mrsool.png" alt="مرسول" width="44" height="44" loading="lazy"></span>
+      <span class="plogo plogo--tile"><img src="assets/img/partners/toyou.png" alt="ToYou" width="44" height="44" loading="lazy"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ footer ============ -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo-w" src="assets/img/logo-white.png" alt="Parclx"><img class="logo-d" src="assets/img/logo-dark.png" alt="" aria-hidden="true">
+        <p data-i18n>باركلكس للتوصيل والخدمات اللوجستية. نوصّل طرودك لأي مكان في المملكة، بتتبع لحظي وتحصيل نقدي عند الاستلام.</p>
+        <div class="socials">
+          <a href="https://x.com/parclxsa" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg></a>
+          <a href="https://www.linkedin.com/company/parclx" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61596725205180" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+          <a href="https://www.tiktok.com/@parclxsa" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5 data-i18n>روابط سريعة</h5>
+        <ul>
+          <li><a href="index.html" data-i18n>الرئيسية</a></li>
+          <li><a href="services.html" data-i18n>خدماتنا</a></li>
+          <li><a href="coverage.html" data-i18n>التغطية</a></li>
+          <li><a href="pricing.html" data-i18n>الأسعار</a></li>
+          <li><a href="tracking.html" data-i18n>تتبع الشحنة</a></li>
+          <li><a href="captain.html" data-i18n>اشتغل كابتن</a></li>
+          <li><a href="about.html" data-i18n>من نحن</a></li>
+          <li><a href="about.html#faq" data-i18n>الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n>خدماتنا</h5>
+        <ul>
+          <li><a href="services.html" data-i18n>توصيل في نفس اليوم</a></li>
+          <li><a href="services.html" data-i18n>تجميع الشحنات</a></li>
+          <li><a href="services.html" data-i18n>التحصيل عند الاستلام</a></li>
+          <li><a href="services.html" data-i18n>توصيل الطعام</a></li>
+          <li><a href="services.html" data-i18n>نقل وخدمات لوجستية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n>تواصل معنا</h5>
+        <ul class="footer-contact">
+          <li><a href="mailto:info@parclx.com">info@parclx.com</a></li>
+          <li class="rtl" data-i18n>المملكة العربية السعودية</li>
+          <li class="rtl" data-i18n>الدعم على مدار الساعة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span data-i18n>باركلكس. جميع الحقوق محفوظة.</span></p>
+      <span class="tag">Parclx · Parcel delivery &amp; logistics · Saudi Arabia</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#contact" class="float float--wa" data-wa aria-label="واتساب"><svg><use href="#i-whatsapp"/></svg><span data-i18n>واتساب</span></a>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/i18n-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pricing.js"></script>
+<script src="assets/js/tracking.js"></script>
+<script src="assets/js/forms.js"></script>
+<script src="assets/js/pages.js"></script>
+<!-- removed 2026-12-16 at Mohamed's request; not rendered. To restore, move this markup back into <main> before </main>. -->
+<template id="removed-contact">
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="badge"><svg><use href="#i-mail"/></svg><span data-i18n>تواصل معنا</span></span>
+      <h2 data-i18n-html data-en="We are here <em class='grad'>to help you</em>">نحن هنا <em class="grad">لمساعدتك</em></h2>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:info@parclx.com" class="contact-card rv" style="--d:.04s"><span class="tile"><svg><use href="#i-mail"/></svg></span><div><span data-i18n>البريد الإلكتروني</span><strong>info@parclx.com</strong></div></a>
+      <div class="contact-card rv" style="--d:.1s"><span class="tile"><svg><use href="#i-pin"/></svg></span><div><span data-i18n>الموقع</span><strong class="rtl" data-i18n>المملكة العربية السعودية</strong></div></div>
+      <div class="contact-card rv" style="--d:.16s"><span class="tile"><svg><use href="#i-chat"/></svg></span><div><span data-i18n>الدعم</span><strong class="rtl" data-i18n>الدعم على مدار الساعة</strong></div></div>
+    </div>
+  </div>
+</section></template>
+</body>
 </html>
