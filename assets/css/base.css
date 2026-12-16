@@ -592,6 +592,8 @@ body[dir="rtl"] .calc-link svg{transform:scaleX(-1)}
 .footer ul a:hover{color:var(--g-2);padding-inline-start:5px}
 .footer-contact li{direction:ltr}
 .footer-contact li.rtl{direction:inherit}
+.footer-contact .footer-wa{display:inline-flex;align-items:center;gap:8px}
+.footer-contact .footer-wa svg{width:18px;height:18px;flex:none}
 .socials{display:flex;gap:9px}
 .socials a{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center;transition:all .35s}
 .socials a svg{width:16px;height:16px;fill:currentColor;stroke:none}
