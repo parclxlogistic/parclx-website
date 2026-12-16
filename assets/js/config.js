@@ -4,10 +4,10 @@
    Everything that can change without touching the site lives here.
 
    1) WHATSAPP NUMBER
-   Mohamed is sending the number. Until it is here, WHATSAPP_NUMBER stays an
-   empty string, and every "تواصل معنا" control and the floating corner button
-   fall back to the contact section: nothing breaks, nothing points at a fake
-   number. International format, digits only, no plus and no spaces.
+   The number every WhatsApp control points at. International format, digits
+   only, no plus and no spaces. forms.js rewrites the href of every [data-wa]
+   control from here; leaving it empty makes those controls fall back to the
+   contact section instead of pointing at a number.
 
    2) FORM DELIVERY (Web3Forms — the same service the old parclx.com uses)
    One key for both forms: job@parclx.com and info@parclx.com are the same
@@ -19,7 +19,7 @@
    captain form starts using it; leaving it empty means both use ACCESS_KEY.
    ========================================================================== */
 window.PARCLX_CONFIG = {
-  WHATSAPP_NUMBER: '',   // <-- الرقم هنا (مثال: '966500000000')
+  WHATSAPP_NUMBER: '966536662872',   // 0536662872
 
   FORM: {
     ENDPOINT: 'https://api.web3forms.com/submit',
