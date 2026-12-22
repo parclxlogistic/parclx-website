@@ -2,6 +2,7 @@
    Lifted from the live parclx.com translation table where the string exists there;
    the remainder translated to match its voice. */
 window.PARCLX_EN = {
+"سياسة الخصوصية": "Privacy Policy",
 "أربع خطوات واضحة، وتتابعها كلها": "Four clear steps, and you follow them all",
 "ألف طلب توصيل": "thousand delivery orders",
 "أن نكون الاسم الأول الذي يخطر ببال كل من يريد أن تصل شحنته بسرعة وأمان في أي مدينة بالمملكة.": "To be the first name that comes to mind for anyone who wants their shipment to arrive quickly and safely in any city in the Kingdom.",
